@@ -1,10 +1,12 @@
 # ~/.zshrc
+export PATH="$HOME/.dotfiles/bin:$PATH"
+
 source ~/.dotfiles/.zshrc_vs
 source ~/.dotfiles/aliases
 
-# enable completions
+# enable completions (fpath must be set before compinit)
 zstyle ':completion:*:*:git:*' script ~/.zsh/git-completion.bash
-fpath=(~/.zsh $fpath)
+fpath=(~/.zsh ~/.docker/completions $fpath)
 autoload -Uz compinit && compinit
 
 ### zsh prompt ###
@@ -36,4 +38,5 @@ PS1='%F{153}%(5~|%-1~/⋯/%3~|%4~)%F{245}${vcs_info_msg_0_}$(parse_git_dirty) %F
 eval "$(jenv init -)"
 jenv enable-plugin export
 
-###
+# herdr config
+HERDR_CONFIG_PATH="~/.dotfiles/herdr-config.toml"
